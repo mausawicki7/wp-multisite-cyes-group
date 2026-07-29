@@ -1,12 +1,16 @@
 # Alcance y presupuesto — Ecosistema WordPress Multisite
 
+> ⚠️ **Versión superada.** Este archivo corresponde a la REV 03 (284 h · USD 8.520).
+> La versión vigente es la **REV 04 (312 h · USD 9.360)** y vive en `index.html`.
+> Los cambios y su justificación están en `report.md`. No usar estas cifras.
+
 ### Grupo Cyes · 5 dominios · Sistema centralizado de noticias · Bilingüe ES/EN
 
 ---
 
 ## Resumen ejecutivo
 
-Desarrollo de un ecosistema de cinco webs corporativas sobre una **única instalación de WordPress Multisite**, con dominios independientes, maquetación con **tema Hello + Elementor**, un **sistema centralizado de gestión y distribución de noticias** (Distributor), gestión **bilingüe castellano/inglés** (WPML), SEO diferenciado entre publicación principal y copias distribuidas (Yoast + automatización propia), migración de las tres webs existentes y cumplimiento normativo RGPD en los cinco sitios.
+Desarrollo de un ecosistema de cinco webs corporativas sobre una **única instalación de WordPress Multisite**, con dominios independientes, maquetación con **tema Hello + Elementor**, un **sistema centralizado de gestión y distribución de noticias** (Distributor), gestión **bilingüe español/inglés** (WPML), SEO diferenciado entre publicación principal y copias distribuidas (Yoast + automatización propia), migración de las tres webs existentes y cumplimiento normativo RGPD en los cinco sitios.
 
 Las cinco webs del ecosistema son: **Grupo Cyes**, **Cyes Infraestructuras**, **Vareser**, **Aristaria** y **Triturados El Cano**.
 
@@ -99,7 +103,7 @@ Alcance presupuestado en este documento.
 
 ### 2.4 Gestión bilingüe ES/EN
 
-- Las cinco webs disponibles en castellano e inglés.
+- Las cinco webs disponibles en español e inglés.
 - Plugin recomendado: **WPML** (compatible con Multisite, Distributor, Yoast y Elementor).
 - Gestión de hreflang entre las versiones principales ES/EN.
 - Traducción de menús, taxonomías, formularios y URLs.

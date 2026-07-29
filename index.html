@@ -436,7 +436,7 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
       <a href="#s08">Checklist</a>
       <a href="#s09">Riesgos</a>
     </nav>
-    <span class="bar-tot">284 H · USD 8.520</span>
+    <span class="bar-tot">312 H · USD 9.360</span>
   </div>
 </header>
 
@@ -452,7 +452,7 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
 
       <div class="tb-f"><span class="k">Sitios en red</span><span class="v">Cyes · Infraestructuras · Vareser · Aristaria · Triturados El Cano</span></div>
       <div class="tb-f"><span class="k">Stack</span><span class="v">Multisite · Elementor · Distributor · WPML · Yoast</span></div>
-      <div class="tb-f"><span class="k">Idiomas</span><span class="v">Castellano · Inglés</span></div>
+      <div class="tb-f"><span class="k">Idiomas</span><span class="v">Español · Inglés</span></div>
       <div class="tb-f"><span class="k">Perfil presupuestado</span><span class="v acc">Desarrollo, integración y sistemas</span></div>
     </div>
 
@@ -462,10 +462,10 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
     </div>
 
     <div class="stats">
-      <div class="st"><span class="k">Horas de desarrollo</span><span class="v num">284<span class="u">h</span></span></div>
+      <div class="st"><span class="k">Horas de desarrollo</span><span class="v num">312<span class="u">h</span></span></div>
       <div class="st"><span class="k">Tarifa aplicada</span><span class="v num">30<span class="u">usd/h</span></span></div>
-      <div class="st"><span class="k">Total del perfil</span><span class="v acc num">8.520<span class="u">usd</span></span></div>
-      <div class="st"><span class="k">Partidas desglosadas</span><span class="v num">21</span></div>
+      <div class="st"><span class="k">Total del perfil</span><span class="v acc num">9.360<span class="u">usd</span></span></div>
+      <div class="st"><span class="k">Partidas desglosadas</span><span class="v num">22</span></div>
     </div>
 
   </div>
@@ -518,13 +518,14 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
           <ul class="li">
             <li>Configuración de Multisite y mapping de los cinco dominios</li>
             <li>Sistema centralizado de noticias y sincronización</li>
+            <li>Puente de vinculación de idiomas entre Distributor y WPML</li>
             <li>Automatización SEO propia (mu-plugin), Yoast y sitemaps</li>
             <li>Multidioma a nivel de sistema: hreflang, URLs, taxonomías</li>
             <li>Migración de las tres webs existentes y redirecciones</li>
             <li>RGPD, cookies, formularios, analítica y etiquetado</li>
             <li>Staging, despliegue, formación y garantía</li>
           </ul>
-          <div class="who">Alcance presupuestado en este documento · 284 h</div>
+          <div class="who">Alcance presupuestado en este documento · 312 h</div>
         </div>
       </div>
 
@@ -556,9 +557,12 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
         <li>Sincronización de imagen destacada, imágenes insertadas, categorías, etiquetas, taxonomías y campos personalizados</li>
         <li>Adaptación de las URLs de archivos al dominio de destino</li>
         <li>Vínculo trazable entre publicación principal y copias, con estado consultable</li>
+        <li><strong>Comportamiento definido ante la retirada</strong> — papelera, despublicación, borrado del original y deselección de un destino ya distribuido, según la matriz que se cierra en Fase 0 (ver limitación 07.4)</li>
         <li><strong>La web del Grupo agrega automáticamente</strong> todas las noticias del ecosistema</li>
         <li><strong>Cada web corporativa muestra</strong> solo sus noticias más las transversales seleccionadas para ella</li>
+        <li>El agregador del Grupo enlaza a la <strong>URL principal indexable</strong> de cada noticia, no a las copias en <code>noindex</code></li>
       </ul>
+      <p>La distribución se ejecuta <strong>en segundo plano mediante una cola</strong>, con un trabajo independiente por destino y por idioma, en lugar de resolverse en el momento de guardar. Esto evita que la publicación agote el tiempo de ejecución al distribuir a cinco webs en dos idiomas con sus imágenes, aísla el contexto de idioma de cada operación —requisito derivado de la limitación 07.2— y hace que cada envío sea reintentable y observable de forma individual, que es lo que permite ofrecer el estado de distribución consultable. Depende del cron de sistema descrito en las dependencias de IT.</p>
 
       <h3 class="sh">Configuración SEO</h3>
       <div class="split">
@@ -587,13 +591,15 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
         <li>Se apoya exclusivamente en hooks y filtros documentados</li>
         <li>No modifica el código de Distributor, Yoast ni WordPress</li>
         <li>Mantiene la configuración cuando se actualiza la noticia</li>
-        <li>Actualiza los sitemaps de los cinco dominios</li>
+        <li>Actualiza los sitemaps de los cinco dominios e invalida su caché al distribuir o al cambiar la web principal</li>
+        <li>Suprime la salida automática de hreflang en las copias en <code>noindex</code> (ver limitación 07.5)</li>
         <li>Permite cambiar posteriormente la web principal y revisar el estado desde el backoffice</li>
       </ul>
+      <p>El estado <code>noindex</code> <strong>se resuelve en tiempo de ejecución, no se almacena en cada copia</strong>. La noticia lleva un único dato con el sitio designado como principal, que se propaga solo a todas las copias, y cada dominio decide si es indexable comparando ese dato con su propia identidad. La diferencia es relevante en la práctica: el enfoque alternativo —persistir la configuración en cada copia— obliga a reescribirla en cada sincronización y falla en silencio si cambia el orden de ejecución tras actualizar un plugin. Resolviéndolo al vuelo no hay estado que mantener, cambiar la web principal para SEO consiste en modificar un único valor en el original, y se elimina por completo el peor escenario posible del proyecto: que una copia quede indexable sin que nadie lo advierta.</p>
 
       <h3 class="sh">Gestión bilingüe</h3>
       <ul class="li">
-        <li>Las cinco webs en castellano e inglés, mediante <strong>WPML</strong></li>
+        <li>Las cinco webs en español e inglés, mediante <strong>WPML</strong></li>
         <li>Gestión de hreflang entre las versiones principales ES/EN</li>
         <li>Traducción de menús, taxonomías, formularios y URLs</li>
         <li>Versiones ES/EN de una noticia gestionadas de forma relacionada</li>
@@ -712,53 +718,54 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <tr><td class="ref">08</td><td>Configuración multidioma WPML · sistema, hreflang, URLs</td><td class="r">24</td><td class="r">720</td></tr>
             <tr><td class="ref">09</td><td>Sistema centralizado de noticias</td><td class="r">40</td><td class="r">1.200</td></tr>
             <tr><td class="ref">10</td><td>Configuración de Distributor</td><td class="r">4</td><td class="r">120</td></tr>
-            <tr><td class="ref">11</td><td>Desarrollo del mu-plugin de automatización SEO</td><td class="r">20</td><td class="r">600</td></tr>
-            <tr><td class="ref">12</td><td>Migración — Grupo Cyes <span class="mut">· 6 págs, 0 noticias</span></td><td class="r">8</td><td class="r">240</td></tr>
-            <tr><td class="ref">13</td><td>Migración — Vareser <span class="mut">· 10 págs, ~110 noticias</span></td><td class="r">20</td><td class="r">600</td></tr>
-            <tr><td class="ref">14</td><td>Migración — Aristaria <span class="mut">· 14 págs, 0 noticias</span></td><td class="r">10</td><td class="r">300</td></tr>
-            <tr><td class="ref">15</td><td>Redirecciones 301 y validación SEO</td><td class="r">14</td><td class="r">420</td></tr>
-            <tr><td class="ref">16</td><td>Formularios, RGPD y gestor de cookies</td><td class="r">24</td><td class="r">720</td></tr>
-            <tr><td class="ref">17</td><td>Analítica y etiquetado · GA4 y GTM</td><td class="r">10</td><td class="r">300</td></tr>
-            <tr><td class="ref">18</td><td>Entorno de staging · creación y procedimiento</td><td class="r">6</td><td class="r">180</td></tr>
-            <tr><td class="ref">19</td><td>Despliegue a producción</td><td class="r">8</td><td class="r">240</td></tr>
-            <tr><td class="ref">20</td><td>Formación al equipo editorial</td><td class="r">6</td><td class="r">180</td></tr>
-            <tr><td class="ref">21</td><td>Contingencia de integración · Distributor + WPML + Elementor</td><td class="r">18</td><td class="r">540</td></tr>
+            <tr><td class="ref">11</td><td><strong>Puente Distributor ↔ WPML</strong> <span class="mut">· vinculación de idiomas y traducciones entre sitios</span></td><td class="r">24</td><td class="r">720</td></tr>
+            <tr><td class="ref">12</td><td>Desarrollo del mu-plugin de automatización SEO</td><td class="r">20</td><td class="r">600</td></tr>
+            <tr><td class="ref">13</td><td>Migración — Grupo Cyes <span class="mut">· 6 págs, 0 noticias</span></td><td class="r">8</td><td class="r">240</td></tr>
+            <tr><td class="ref">14</td><td>Migración — Vareser <span class="mut">· 10 págs, ~110 noticias</span></td><td class="r">20</td><td class="r">600</td></tr>
+            <tr><td class="ref">15</td><td>Migración — Aristaria <span class="mut">· 14 págs, 0 noticias</span></td><td class="r">10</td><td class="r">300</td></tr>
+            <tr><td class="ref">16</td><td>Redirecciones 301 y validación SEO</td><td class="r">14</td><td class="r">420</td></tr>
+            <tr><td class="ref">17</td><td>Formularios, RGPD y gestor de cookies</td><td class="r">24</td><td class="r">720</td></tr>
+            <tr><td class="ref">18</td><td>Analítica y etiquetado · GA4 y GTM</td><td class="r">10</td><td class="r">300</td></tr>
+            <tr><td class="ref">19</td><td>Entorno de staging · creación y procedimiento</td><td class="r">6</td><td class="r">180</td></tr>
+            <tr><td class="ref">20</td><td>Despliegue a producción</td><td class="r">8</td><td class="r">240</td></tr>
+            <tr><td class="ref">21</td><td>Formación al equipo editorial</td><td class="r">6</td><td class="r">180</td></tr>
+            <tr><td class="ref">22</td><td>Contingencia de integración · Distributor + WPML + Elementor</td><td class="r">22</td><td class="r">660</td></tr>
             <tr><td class="ref">—</td><td>Garantía posterior al lanzamiento · 30 días</td><td class="r mut">—</td><td class="r mut">Incluida</td></tr>
-            <tr class="tot"><td></td><td>Total del perfil de desarrollo</td><td class="r">284 h</td><td class="r">8.520</td></tr>
+            <tr class="tot"><td></td><td>Total del perfil de desarrollo</td><td class="r">312 h</td><td class="r">9.360</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="chart" id="chart">
-        <div class="chart-t">Distribución de las 284 horas por bloque de trabajo</div>
+        <div class="chart-t">Distribución de las 312 horas por bloque de trabajo</div>
 
         <div class="br">
-          <div class="br-l"><b>Sistema de noticias, Distributor y automatización SEO</b><span class="n">64 h · 23%</span></div>
-          <div class="br-t"><div class="br-f y" data-w="22.5"></div></div>
+          <div class="br-l"><b>Sistema de noticias, Distributor y automatización SEO</b><span class="n">64 h · 21%</span></div>
+          <div class="br-t"><div class="br-f y" data-w="20.5"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>Montaje de los cinco sitios y componentes comunes</b><span class="n">64 h · 23%</span></div>
-          <div class="br-t"><div class="br-f" data-w="22.5"></div></div>
+          <div class="br-l"><b>Montaje de los cinco sitios y componentes comunes</b><span class="n">64 h · 21%</span></div>
+          <div class="br-t"><div class="br-f" data-w="20.5"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>Migración y redirecciones</b><span class="n">52 h · 18%</span></div>
-          <div class="br-t"><div class="br-f" data-w="18.3"></div></div>
+          <div class="br-l"><b>Migración y redirecciones</b><span class="n">52 h · 16%</span></div>
+          <div class="br-t"><div class="br-f" data-w="16.7"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>RGPD, cookies, formularios y analítica</b><span class="n">34 h · 12%</span></div>
-          <div class="br-t"><div class="br-f" data-w="12"></div></div>
+          <div class="br-l"><b>Multidioma WPML y puente de idiomas</b><span class="n">48 h · 15%</span></div>
+          <div class="br-t"><div class="br-f y" data-w="15.4"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>Infraestructura, despliegue y formación</b><span class="n">28 h · 10%</span></div>
-          <div class="br-t"><div class="br-f" data-w="9.9"></div></div>
+          <div class="br-l"><b>RGPD, cookies, formularios y analítica</b><span class="n">34 h · 11%</span></div>
+          <div class="br-t"><div class="br-f" data-w="10.9"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>Multidioma · WPML</b><span class="n">24 h · 8%</span></div>
-          <div class="br-t"><div class="br-f" data-w="8.5"></div></div>
+          <div class="br-l"><b>Infraestructura, despliegue y formación</b><span class="n">28 h · 9%</span></div>
+          <div class="br-t"><div class="br-f" data-w="9"></div></div>
         </div>
         <div class="br">
-          <div class="br-l"><b>Contingencia de integración</b><span class="n">18 h · 6%</span></div>
-          <div class="br-t"><div class="br-f s" data-w="6.3"></div></div>
+          <div class="br-l"><b>Contingencia de integración</b><span class="n">22 h · 7%</span></div>
+          <div class="br-t"><div class="br-f s" data-w="7.1"></div></div>
         </div>
       </div>
 
@@ -770,6 +777,7 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <tr><td>Diseño y maquetación · Hello + Elementor, 5 webs</td><td>Perfil de diseño</td><td>Presupuesto independiente</td></tr>
             <tr><td>Licencia WPML Multilingual Agency</td><td>Cliente</td><td>Anual, según plan vigente</td></tr>
             <tr><td>Licencia Elementor Pro</td><td>Cliente</td><td>Según número de sitios o plan de agencia</td></tr>
+            <tr><td>Licencia del gestor de consentimiento</td><td>Cliente</td><td>Habitualmente por dominio · previsiblemente cinco licencias</td></tr>
             <tr><td>Distributor · 10up</td><td>—</td><td>Gratuito</td></tr>
             <tr><td>Mantenimiento preventivo y correctivo</td><td>Perfil de desarrollo</td><td>Partida mensual opcional, tras la garantía</td></tr>
             <tr><td>Hosting, dominios, DNS y SSL</td><td>IT del cliente</td><td>—</td></tr>
@@ -783,10 +791,10 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
       <div class="sec-h"><span class="ref">05</span><h2>Plan por fases</h2></div>
 
       <div class="ph">
-        <div class="ph-i"><span class="k">Fase 0</span><h4>Arranque y validación técnica</h4><p>Validación de requisitos con el equipo de IT, provisión de entornos de producción y staging, cierre del inventario definitivo de migración y de la arquitectura de plantillas con el perfil de diseño.</p></div>
+        <div class="ph-i"><span class="k">Fase 0</span><h4>Arranque y validación técnica</h4><p>Validación de requisitos con el equipo de IT, provisión de entornos de producción y staging, cierre del inventario definitivo de migración y de la arquitectura de plantillas con el perfil de diseño. Se resuelven aquí las verificaciones bloqueantes: maquetación de las noticias actuales de Vareser, matriz de retirada y borrado, y tipo de contenido de las noticias.</p></div>
         <div class="ph-i"><span class="k">Fase 1</span><h4>Base Multisite y sistema común</h4><p>Instalación de la red, mapping de los cinco dominios, tema hijo y componentes comunes, configuración de Distributor, WPML y Yoast, desarrollo del mu-plugin de automatización SEO.</p></div>
         <div class="ph-i"><span class="k">Fase 2</span><h4>Montaje de los cinco sitios</h4><p>Integración de la maquetación entregada por el perfil de diseño en cada sitio de la red, en ambos idiomas.</p></div>
-        <div class="ph-i"><span class="k">Fase 3</span><h4>Sistema de noticias y distribución</h4><p>Flujo editorial centralizado, agregación automática en la web del Grupo, distribución bilingüe y sincronización entre sitios.</p></div>
+        <div class="ph-i"><span class="k">Fase 3</span><h4>Sistema de noticias y distribución</h4><p>Flujo editorial centralizado, agregación automática en la web del Grupo, distribución bilingüe y sincronización entre sitios. Incluye el puente de vinculación de idiomas entre Distributor y WPML, que es el desarrollo de mayor incertidumbre del proyecto y conviene abordar temprano dentro de la fase.</p></div>
         <div class="ph-i"><span class="k">Fase 4</span><h4>Migración</h4><p>Migración de Grupo Cyes, Vareser y Aristaria, redirecciones 301, validación SEO y configuración de Search Console.</p></div>
         <div class="ph-i"><span class="k">Fase 5</span><h4>RGPD y analítica</h4><p>Gestor de cookies, formularios, GA4 y GTM con respeto de consentimiento, configurados y validados en staging.</p></div>
         <div class="ph-i"><span class="k">Fase 6</span><h4>Despliegue, formación y garantía</h4><p>Puesta en producción, formación del equipo editorial e inicio del periodo de garantía de 30 días.</p></div>
@@ -804,14 +812,24 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
         <li>El <strong>hosting cumple</strong> los requisitos de la ficha técnica y es compatible con Multisite, WPML, Elementor y Distributor.</li>
         <li>El equipo de <strong>IT del cliente provee</strong> accesos, dominios, SSL y entorno de staging durante la Fase 0.</li>
         <li>La <strong>maquetación visual</strong> la entrega el perfil de diseño. Este presupuesto cubre la integración del sistema sobre las plantillas entregadas; la calidad visual y la responsividad son responsabilidad del perfil de maquetación.</li>
-        <li>Las <strong>noticias se editan como contenido estándar</strong> de WordPress, no con Elementor. Ver limitación 07.1.</li>
+        <li>Las <strong>noticias se editan como contenido estándar</strong> de WordPress, no con Elementor, y sin bloques reutilizables ni patrones sincronizados. Ver limitación 07.1.</li>
+        <li>Las <strong>noticias actuales de Vareser no están maquetadas con Elementor.</strong> Es el único supuesto del documento que no ha podido verificarse desde el exterior y se comprueba en Fase 0, antes de arrancar la migración. Si resultasen estar maquetadas con Elementor, quedarían fuera del sistema de distribución conforme a la limitación 07.1, y reconstruirlas como contenido estándar excedería la partida 14. En ese caso se acuerda con el cliente si se reconstruyen —con ajuste de horas— o si el histórico migrado permanece fuera del sistema de distribución.</li>
+        <li>Las <strong>noticias son entradas estándar</strong> de WordPress. Si se optase por un tipo de contenido personalizado, debe registrarse en toda la red y no sólo en el sitio de origen; se decide en Fase 0.</li>
         <li>Los <strong>contenidos y traducciones ES/EN</strong> los aporta o valida el cliente. Sin traducción automática ni redacción de contenidos.</li>
         <li>Los <strong>textos legales</strong> los proporciona o valida el cliente.</li>
         <li>El <strong>hreflang</strong> opera entre las versiones principales ES/EN. Las copias en <code>noindex</code> no se anuncian vía hreflang.</li>
         <li>Las <strong>copias distribuidas son neutras</strong> a efectos de posicionamiento: al ir en <code>noindex</code> sin canonical cruzado, no compiten con el original pero tampoco le aportan señal de autoridad.</li>
         <li>El <strong>número de plantillas por sitio</strong> es acotado y se acuerda en Fase 0.</li>
-        <li>Las <strong>licencias</strong> de WPML, Elementor Pro y demás plugins corren a cargo del cliente.</li>
+        <li>Las <strong>licencias</strong> de WPML, Elementor Pro, gestor de consentimiento y demás plugins corren a cargo del cliente. El gestor de consentimiento suele licenciarse por dominio, por lo que previsiblemente requiere cinco licencias.</li>
       </ul>
+
+      <h3 class="sh">Cláusula de ajuste por horas</h3>
+      <p>Dos partidas están dimensionadas sobre supuestos que sólo pueden confirmarse al abordarlas. En ambas, la diferencia entre lo estimado y lo real se ajusta a la tarifa de <strong>USD 30 por hora, con validación previa del cliente</strong> y sin trabajo ejecutado antes de esa validación:</p>
+      <ul class="li">
+        <li><strong>Partida 11 · Puente Distributor ↔ WPML.</strong> Estimada en 24 h asumiendo un desarrollo sin incidencias; el rango realista es de 24 a 40 h. Es la partida de mayor incertidumbre del proyecto porque no existe compatibilidad oficial entre ambos plugins (ver limitación 07.2).</li>
+        <li><strong>Partidas 13, 14 y 15 · Migración.</strong> Si el volumen real difiere del inventario verificado del punto 03, o si se confirma el supuesto de Elementor en las noticias de Vareser.</li>
+      </ul>
+      <p>La contingencia de la partida 22 cubre los imprevistos de integración ordinarios, no estas dos desviaciones, que por su naturaleza se tratan de forma explícita y no silenciosa.</p>
 
       <h3 class="sh">Exclusiones</h3>
       <ul class="li">
@@ -825,7 +843,13 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
       </ul>
 
       <h3 class="sh">Dependencias del equipo de IT</h3>
-      <p>El calendario depende de que IT provea en tiempo: entorno de producción y staging con los requisitos de la ficha técnica; los cinco dominios, DNS y certificados SSL; accesos SSH/SFTP, base de datos y panel de hosting; credenciales o permisos de Search Console, GA4 y GTM; cron real del sistema; y sistema de copias de seguridad operativo. <strong>Retrasos en estas dependencias trasladan los plazos de las fases afectadas.</strong></p>
+      <p>El calendario depende de que IT provea en tiempo: entorno de producción y staging con los requisitos de la ficha técnica; los cinco dominios, DNS y certificados SSL; accesos SSH/SFTP, base de datos y panel de hosting; credenciales o permisos de Search Console, GA4 y GTM; y sistema de copias de seguridad operativo. <strong>Retrasos en estas dependencias trasladan los plazos de las fases afectadas.</strong></p>
+      <p>Tres requisitos merecen mención aparte porque su incumplimiento no produce un error visible, sino un fallo silencioso que puede pasar inadvertido hasta después del lanzamiento:</p>
+      <ul class="li">
+        <li><strong>Cron de sistema para los cinco sitios, no para uno.</strong> En Multisite con dominios mapeados, una llamada al cron de un dominio ejecuta únicamente las tareas de ese sitio; los otros cuatro no se ejecutan nunca. De él dependen la publicación programada, la regeneración de sitemaps, las tareas en segundo plano de WPML y la cola de distribución. Se recomienda implementarlo recorriendo los sitios de la red en lugar de con cinco entradas independientes, que se desincronizan al añadir un sitio.</li>
+        <li><strong>Acceso interno del servidor a sus propios dominios.</strong> Los cinco dominios deben resolver correctamente desde el propio servidor, y las peticiones internas deben quedar exentas de la autenticación de staging. Sin esto la sincronización de imágenes falla (ver limitación 07.7).</li>
+        <li><strong>Restauración probada</strong>, incluida la de un subsitio individual (ver limitación 07.8).</li>
+      </ul>
     </section>
 
     <!-- 07 -->
@@ -835,29 +859,63 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
 
       <div class="note warn">
         <span class="h">07.1 · Elementor y distribución de noticias</span>
-        <p>El contenido maquetado con Elementor se almacena como metadatos propios del post, no en el contenido estándar de WordPress. Distributor sincroniza el contenido del post, por lo que maquetar noticias individuales con Elementor compromete la fiabilidad de la distribución.</p>
-        <p><strong>Criterio adoptado:</strong> las noticias se editan con el editor estándar. Las plantillas de listado y detalle se construyen una sola vez con Elementor Theme Builder y se aplican a todas las noticias. Elementor se usa libremente en las páginas del sitio.</p>
-        <p>Este criterio debe respetarse durante toda la vida del proyecto: maquetar una noticia individual con Elementor puede romper su distribución.</p>
+        <p>El contenido maquetado con Elementor se almacena como metadatos propios del post (<code>_elementor_data</code>), no en el contenido estándar de WordPress. Conviene precisar el motivo exacto del problema, porque es contraintuitivo: <strong>Distributor sí sincroniza los metadatos</strong>, de modo que esa estructura llega al destino. El fallo no es que no se copie, sino que <strong>se copia y se rompe de forma silenciosa y parcial</strong>.</p>
+        <p>Al llegar al sitio de destino, la maquetación de Elementor arrastra referencias que allí no son válidas: IDs de adjuntos del sitio de origen que apuntan a imágenes distintas o inexistentes, URLs absolutas del dominio de origen, un CSS generado por post y por sitio que en destino no existe, y ajustes de kit y widgets globales que no se resuelven. El original se ve correctamente y la copia no, lo que hace que el problema supere cualquier revisión superficial.</p>
+        <p><strong>Criterio adoptado:</strong> las noticias se editan con el editor estándar. Las plantillas de listado y detalle se construyen con Elementor Theme Builder y se aplican a todas las noticias del sitio. Elementor se usa libremente en las páginas.</p>
+        <p><strong>Matiz de alcance:</strong> las plantillas de Theme Builder son contenido de cada subsitio. «Una sola vez» aplica dentro de un sitio, no a la red: son <strong>cinco sitios por dos idiomas</strong>, es decir cinco construcciones (o una construcción más cuatro exportaciones/importaciones con revisión posterior) más su capa de traducción. Es trabajo del perfil de diseño, pero conviene dejarlo dicho para que no se asuma que una plantilla sirve a todo el ecosistema.</p>
+        <p>Este criterio debe respetarse durante toda la vida del proyecto: maquetar una noticia individual con Elementor puede romper su distribución. Por el mismo motivo quedan excluidos de las noticias los <strong>bloques reutilizables y los patrones sincronizados</strong>, que son entradas independientes y no se distribuyen.</p>
+      </div>
+
+      <div class="note warn">
+        <span class="h">07.2 · No existe compatibilidad oficial entre Distributor y WPML</span>
+        <p>Es la limitación más relevante del proyecto y la razón de que exista la partida 11. WPML no guarda el idioma de un contenido en los metadatos del post, sino en sus propias tablas, y en Multisite <strong>cada subsitio tiene su propio juego de tablas</strong>. Distributor no las toca. Por defecto, y sin desarrollo adicional, esto produce dos efectos:</p>
+        <ul class="li">
+          <li>Una noticia en inglés distribuida a otro sitio <strong>llega sin idioma asignado</strong> y se interpreta con el idioma por defecto del destino: un artículo en inglés catalogado como español.</li>
+          <li>El identificador de grupo de traducción se genera por sitio, de modo que las copias ES y EN que llegan a un mismo destino <strong>no quedan vinculadas entre sí como traducciones</strong> y el selector de idioma no las conecta.</li>
+        </ul>
+        <p>Resolverlo exige una capa de vinculación a medida, con un mapa persistente de correspondencias entre sitios y manejo del orden de llegada de cada idioma. Lo mismo aplica a las <strong>taxonomías</strong>: un término creado en destino nace sin idioma asignado, lo que provoca categorías duplicadas y archivos vacíos en la versión inglesa.</p>
+        <p><strong>Consecuencia para el mantenimiento:</strong> al no existir compatibilidad oficial entre ambos plugins, esta capa es desarrollo propio y <strong>debe revalidarse ante cada actualización mayor de Distributor o de WPML</strong>. Se recomienda no actualizar ninguno de los dos sin pasar antes por staging.</p>
+        <p>La partida 11 se estima en 24 h asumiendo un desarrollo sin incidencias. El rango realista es de <strong>24 a 40 h</strong>; la diferencia, de producirse, se acoge a la cláusula de ajuste por horas del punto 06.</p>
+      </div>
+
+      <div class="note warn">
+        <span class="h">07.3 · Restricción de HTML en Multisite y contenido embebido</span>
+        <p>En una instalación Multisite, WordPress <strong>retira la capacidad de publicar HTML sin filtrar a todos los roles salvo el superadministrador</strong>, con independencia de cómo se configure el rol personalizado. Todo contenido guardado por un gestor se depura automáticamente, eliminando <code>iframe</code>, <code>script</code> y atributos no permitidos.</p>
+        <p>Esto afecta a dos frentes. Por un lado a los gestores de contenido: el inventario del punto 03 constata que las noticias de Vareser contienen contenido embebido de redes sociales, que se depurará al guardar salvo que llegue por incrustación nativa. Por otro, a la propia distribución, ya que la copia puede llegar al destino con el HTML depurado respecto del original, un fallo silencioso y parcial en el que el original se ve bien y la copia no.</p>
+        <p><strong>Criterio adoptado:</strong> el contenido embebido se resuelve mediante incrustación nativa y bloques estándar. Cualquier excepción se valora individualmente y se documenta. El checklist incluye una verificación de paridad de HTML entre original y copia.</p>
       </div>
 
       <div class="note">
-        <span class="h">07.2 · Integración Distributor + WPML + noindex</span>
-        <p>La combinación de distribución de noticias bilingües, sincronización en ambos idiomas, mantenimiento del <code>noindex</code> en copias y gestión correcta de hreflang es el punto de mayor complejidad técnica del proyecto. Está cubierta por la contingencia de integración, partida 21.</p>
+        <span class="h">07.4 · Retirada de destinos y borrado de publicaciones</span>
+        <p>El sistema de distribución no contempla de forma nativa la operación inversa a publicar. Ni el borrado ni la retirada de un destino se propagan solos, de modo que el comportamiento debe definirse y desarrollarse de forma explícita. Los casos previstos son:</p>
+        <ul class="li">
+          <li><strong>Original enviado a la papelera o despublicado</strong> — sin lógica adicional las copias siguen publicadas.</li>
+          <li><strong>Original borrado definitivamente</strong> — las copias quedarían huérfanas y publicadas de forma indefinida.</li>
+          <li><strong>Destino deseleccionado tras haber distribuido</strong> — es el caso más frecuente en el uso editorial diario: el gestor cree haber retirado la noticia de un dominio y la noticia sigue publicada allí.</li>
+        </ul>
+        <p>La matriz de comportamiento para estos cuatro casos se cierra en la Fase 0 y se verifica en el checklist 08.3. Está incluida en el alcance de la partida 9.</p>
       </div>
 
       <div class="note">
-        <span class="h">07.3 · hreflang y copias en noindex</span>
+        <span class="h">07.5 · hreflang y copias en noindex</span>
         <p>El hreflang se declara entre las versiones principales indexables ES/EN. Una copia configurada como <code>noindex</code> no debe anunciarse en hreflang, por coherencia con las directrices de buscadores.</p>
+        <p><strong>Matiz de implementación:</strong> WPML genera el hreflang de forma automática a partir de sus tablas de traducción. En cuanto las copias distribuidas tengan idioma asignado —que es precisamente lo que exige la limitación 07.2— WPML emitirá hreflang en ellas por su cuenta. Cumplir este criterio no consiste por tanto en «no declararlo», sino en <strong>suprimir activamente</strong> la salida automática de WPML en las copias. Es una tarea concreta del mu-plugin de la partida 12.</p>
       </div>
 
       <div class="note">
-        <span class="h">07.4 · Sesión entre dominios mapeados</span>
+        <span class="h">07.6 · Sesión entre dominios mapeados</span>
         <p>Por seguridad de cookies, la sesión de administración no se comparte automáticamente entre dominios distintos. El flujo diario del gestor de contenidos se centraliza en el backoffice principal, pero el acceso puntual a la administración de un subsitio concreto puede requerir inicio de sesión en ese dominio.</p>
       </div>
 
       <div class="note">
-        <span class="h">07.5 · Duplicación de medios y caché por dominio</span>
+        <span class="h">07.7 · Duplicación de medios, sincronización y caché por dominio</span>
         <p>La duplicación de imágenes por sitio multiplica el peso de los medios en proporción al número de webs donde se distribuya cada noticia, y debe contemplarse en el dimensionamiento del almacenamiento. Además, cada dominio requiere su propia configuración de caché, con purga selectiva al distribuir o actualizar una noticia.</p>
+        <p><strong>Requisito de infraestructura asociado:</strong> la sincronización de medios no copia archivos por sistema de ficheros, sino que <strong>descarga cada imagen por HTTP desde el sitio de origen</strong> y la vuelve a subir en el destino. Esto exige que el servidor pueda resolver y acceder a sus propios dominios. Tiene dos implicaciones prácticas: el staging protegido por autenticación debe excluir las peticiones internas, o la sincronización de imágenes fallará justamente en el entorno donde se valida todo; y los cinco dominios deben resolver correctamente desde el propio servidor, no sólo desde el exterior. Ambos puntos constan en las dependencias de IT y en el checklist 08.1.</p>
+      </div>
+
+      <div class="note">
+        <span class="h">07.8 · Restauración parcial de un subsitio</span>
+        <p>Una red Multisite comparte una única base de datos. Restaurar <strong>un solo sitio</strong> a un estado anterior sin afectar a los otros cuatro no es una operación directa: requiere extracción selectiva de las tablas de ese subsitio y de las filas de usuarios y adjuntos correspondientes. Es el contrapeso natural de la gestión centralizada. El procedimiento se documenta y se prueba antes del lanzamiento, no durante una incidencia.</p>
       </div>
     </section>
 
@@ -879,12 +937,16 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
           <div class="h"><span class="r">08.1</span><h4>Infraestructura</h4></div>
           <ul>
             <li><label><input type="checkbox"><span>PHP 8.2 o superior activo en el entorno</span></label></li>
-            <li><label><input type="checkbox"><span><code>max_input_vars</code> en 5000 o superior — crítico para WPML y Elementor</span></label></li>
+            <li><label><input type="checkbox"><span><code>max_input_vars</code> en 10000 — crítico para WPML y Elementor</span></label></li>
             <li><label><input type="checkbox"><span><code>memory_limit</code> en 512 MB</span></label></li>
             <li><label><input type="checkbox"><span>Los cinco dominios resuelven correctamente al servidor</span></label></li>
+            <li><label><input type="checkbox"><span>Los cinco dominios resuelven <strong>desde el propio servidor</strong>, no sólo desde el exterior</span></label></li>
+            <li><label><input type="checkbox"><span>Descarga interna de medios entre sitios de la red operativa — prerrequisito de la sincronización de imágenes</span></label></li>
             <li><label><input type="checkbox"><span>SSL válido en los cinco dominios con redirección forzada a HTTPS</span></label></li>
-            <li><label><input type="checkbox"><span>Cron real del sistema configurado y <code>DISABLE_WP_CRON</code> activo</span></label></li>
+            <li><label><input type="checkbox"><span>Cron real del sistema configurado <strong>para los cinco sitios</strong> y <code>DISABLE_WP_CRON</code> activo</span></label></li>
+            <li><label><input type="checkbox"><span>Cola de distribución procesándose de forma automática en los cinco sitios</span></label></li>
             <li><label><input type="checkbox"><span>Backups automáticos operativos con restauración probada</span></label></li>
+            <li><label><input type="checkbox"><span><strong>Restauración parcial de un único subsitio</strong> probada desde el backup de red</span></label></li>
             <li><label><input type="checkbox"><span>Caché configurada e independiente por dominio</span></label></li>
             <li><label><input type="checkbox"><span>Purga de caché funcionando al distribuir o actualizar una noticia</span></label></li>
           </ul>
@@ -911,15 +973,25 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <li><label><input type="checkbox"><span>Sincronización de actualizaciones del original verificada</span></label></li>
             <li><label><input type="checkbox"><span>Imagen destacada sincronizada correctamente</span></label></li>
             <li><label><input type="checkbox"><span>Imágenes del contenido sincronizadas con URLs adaptadas al dominio destino</span></label></li>
+            <li><label><input type="checkbox"><span>Imágenes de bloques con IDs remapeados al adjunto del sitio de destino</span></label></li>
             <li><label><input type="checkbox"><span>Categorías, etiquetas y taxonomías sincronizadas</span></label></li>
+            <li><label><input type="checkbox"><span>Términos creados en destino <strong>con idioma asignado</strong> — ver 07.2</span></label></li>
             <li><label><input type="checkbox"><span>Campos personalizados sincronizados</span></label></li>
+            <li><label><input type="checkbox"><span><strong>Paridad de HTML entre original y copia</strong> en una noticia con contenido embebido — ver 07.3</span></label></li>
             <li><label><input type="checkbox"><span>Vínculo trazable original ↔ copias visible en el backoffice</span></label></li>
             <li><label><input type="checkbox"><span>Función de desvinculación operativa y restringida al administrador</span></label></li>
             <li><label><input type="checkbox"><span>Copia desvinculada mantiene <code>noindex</code> por defecto</span></label></li>
             <li><label><input type="checkbox"><span>Estado de sincronización consultable</span></label></li>
+            <li><label><input type="checkbox"><span>Comportamiento verificado al <strong>enviar el original a la papelera</strong></span></label></li>
+            <li><label><input type="checkbox"><span>Comportamiento verificado al <strong>despublicar o borrar el original</strong></span></label></li>
+            <li><label><input type="checkbox"><span>Comportamiento verificado al <strong>deseleccionar un destino ya distribuido</strong> — ver 07.4</span></label></li>
+            <li><label><input type="checkbox"><span>Distribución a las cinco webs en los dos idiomas sin agotar el tiempo de ejecución</span></label></li>
+            <li><label><input type="checkbox"><span>Copias enlazadas no editables por el rol de gestor de contenidos</span></label></li>
             <li><label><input type="checkbox"><span>Web del Grupo agregando automáticamente todas las noticias del ecosistema</span></label></li>
+            <li><label><input type="checkbox"><span>Agregador del Grupo enlazando a la <strong>URL principal indexable</strong>, no a copias en <code>noindex</code></span></label></li>
             <li><label><input type="checkbox"><span>Cada web corporativa mostrando solo sus noticias y las transversales seleccionadas</span></label></li>
             <li><label><input type="checkbox"><span><strong>Verificado que ninguna noticia esté maquetada con Elementor</strong> — ver 07.1</span></label></li>
+            <li><label><input type="checkbox"><span>Verificado que ninguna noticia use bloques reutilizables ni patrones sincronizados</span></label></li>
           </ul>
         </div>
 
@@ -932,7 +1004,9 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <li><label><input type="checkbox"><span>Sitemaps de los cinco dominios generándose correctamente</span></label></li>
             <li><label><input type="checkbox"><span>Cambio de web principal reflejándose en sitemaps y metaetiquetas</span></label></li>
             <li><label><input type="checkbox"><span>Configuración SEO persistente tras actualizar una noticia</span></label></li>
+            <li><label><input type="checkbox"><span>Caché de sitemaps invalidada tras distribuir y tras cambiar la web principal</span></label></li>
             <li><label><input type="checkbox"><span>hreflang declarado solo entre versiones principales ES/EN</span></label></li>
+            <li><label><input type="checkbox"><span><strong>hreflang automático de WPML suprimido</strong> en las copias en <code>noindex</code> — ver 07.5</span></label></li>
             <li><label><input type="checkbox"><span>Redirecciones 301 de las tres migraciones cargadas y probadas</span></label></li>
             <li><label><input type="checkbox"><span>Rastreo de 404 ejecutado sin errores pendientes</span></label></li>
             <li><label><input type="checkbox"><span>Enlaces internos revisados tras la migración</span></label></li>
@@ -952,6 +1026,8 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <li><label><input type="checkbox"><span>Plantillas Elementor traducidas</span></label></li>
             <li><label><input type="checkbox"><span>Verificado que no se publique una traducción sin su contenido disponible</span></label></li>
             <li><label><input type="checkbox"><span>Distribución de noticias probada en ambos idiomas</span></label></li>
+            <li><label><input type="checkbox"><span><strong>Idioma correctamente asignado en las copias</strong>, verificado en ES y en EN — ver 07.2</span></label></li>
+            <li><label><input type="checkbox"><span><strong>Copias ES y EN vinculadas entre sí como traducciones en el sitio de destino</strong>, con el selector de idioma conectándolas</span></label></li>
           </ul>
         </div>
 
@@ -982,9 +1058,11 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
         <div class="ck-g">
           <div class="h"><span class="r">08.8</span><h4>Staging y despliegue</h4></div>
           <ul>
-            <li><label><input type="checkbox"><span>Staging protegido con autenticación</span></label></li>
+            <li><label><input type="checkbox"><span>Staging protegido con autenticación, <strong>con las peticiones internas exentas</strong> para no romper la sincronización de medios — ver 07.7</span></label></li>
             <li><label><input type="checkbox"><span>Staging bloqueado para indexación · <code>noindex</code> global y <code>robots.txt</code></span></label></li>
-            <li><label><input type="checkbox"><span>Procedimiento de sincronización staging ↔ producción documentado</span></label></li>
+            <li><label><input type="checkbox"><span>Licencias de WPML y Elementor Pro activadas en staging con claves de desarrollo</span></label></li>
+            <li><label><input type="checkbox"><span>Procedimiento de sincronización documentado y <strong>unidireccional</strong> — datos de producción a staging, código de staging a producción</span></label></li>
+            <li><label><input type="checkbox"><span>Verificado que ningún procedimiento sobrescribe la configuración de dominios de la red en producción</span></label></li>
             <li><label><input type="checkbox"><span>Backup completo realizado inmediatamente antes del despliegue</span></label></li>
             <li><label><input type="checkbox"><span>Plan de rollback definido</span></label></li>
             <li><label><input type="checkbox"><span>Formación al equipo editorial realizada</span></label></li>
@@ -1002,12 +1080,18 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
         <table>
           <thead><tr><th>Riesgo</th><th class="c">Impacto</th><th>Mitigación</th></tr></thead>
           <tbody>
+            <tr><td><strong>Vinculación de idiomas entre Distributor y WPML</strong> · no existe compatibilidad oficial entre ambos plugins</td><td class="c">Alto</td><td>Partida 11 dedicada, limitación 07.2 y cláusula de ajuste por horas del punto 06</td></tr>
             <tr><td>Incompatibilidad del hosting con Multisite, WPML o Distributor</td><td class="c">Alto</td><td>Validación con IT en Fase 0 antes de desarrollar</td></tr>
-            <tr><td>Conflictos de integración Distributor + WPML + Elementor</td><td class="c">Alto</td><td>Cubierto por la contingencia de integración, partida 21</td></tr>
+            <tr><td>Conflictos de integración Distributor + WPML + Elementor</td><td class="c">Alto</td><td>Cubierto por la contingencia de integración, partida 22</td></tr>
             <tr><td>Maquetación de noticias con Elementor rompiendo la distribución</td><td class="c">Alto</td><td>Criterio documentado en 07.1 y verificación en checklist 08.3</td></tr>
+            <tr><td>Noticias actuales de Vareser maquetadas con Elementor</td><td class="c">Medio</td><td>Verificación bloqueante en Fase 0, antes de arrancar la migración · supuestos del punto 06</td></tr>
+            <tr><td>Cron configurado en un solo sitio de la red · rompe publicación programada, sitemaps y cola de distribución de forma silenciosa</td><td class="c">Medio</td><td>Dependencia explícita de IT y verificación en checklist 08.1</td></tr>
+            <tr><td>Contenido embebido depurado por la restricción de HTML en Multisite</td><td class="c">Medio</td><td>Limitación 07.3 y verificación de paridad original ↔ copia en checklist 08.3</td></tr>
             <tr><td>Retraso en accesos o entornos de IT</td><td class="c">Medio</td><td>Dependencias explícitas y calendario condicionado</td></tr>
             <tr><td>Cambios de alcance en número de plantillas</td><td class="c">Medio</td><td>Cierre de plantillas en Fase 0</td></tr>
             <tr><td>Contenidos o traducciones no disponibles a tiempo</td><td class="c">Medio</td><td>Dependencia del cliente, documentada</td></tr>
+            <tr><td>Incidencias de indexación afloradas después de la garantía</td><td class="c">Medio</td><td>Punto de control SEO a 60–90 días, independiente de la garantía funcional</td></tr>
+            <tr><td>Actualización mayor de Distributor o WPML rompiendo la capa de vinculación</td><td class="c">Medio</td><td>Validación previa en staging · cubierto por el mantenimiento posterior a la garantía</td></tr>
             <tr><td>Volumen de migración superior al inventario verificado</td><td class="c">Bajo</td><td>Inventario revisado directamente sobre los sitios en producción</td></tr>
             <tr><td>Crecimiento del almacenamiento por duplicación de medios</td><td class="c">Bajo</td><td>Dimensionamiento previo y monitorización</td></tr>
           </tbody>
@@ -1026,6 +1110,7 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
             <li>Corrección sin coste de errores sobre el alcance entregado</li>
             <li>No cubre nuevas funcionalidades ni cambios de alcance</li>
             <li>No cubre incidencias derivadas de modificaciones de terceros</li>
+            <li><strong>Punto de control SEO a 60–90 días</strong>, incluido y al margen del plazo anterior: la cobertura de indexación y el efecto de las redirecciones tardan entre cuatro y ocho semanas en estabilizarse, de modo que una incidencia de migración puede aflorar después de vencida la garantía funcional</li>
           </ul>
         </div>
         <div class="card qui">
@@ -1033,6 +1118,7 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
           <h3>Mantenimiento</h3>
           <ul class="li">
             <li>Actualizaciones de core, plugins y temas validadas en staging antes de producción</li>
+            <li>Revalidación del puente Distributor ↔ WPML ante cada actualización mayor de cualquiera de los dos plugins — ver limitación 07.2</li>
             <li>Monitorización de la red y backups verificados</li>
             <li>Corrección de incidencias</li>
             <li>Se presupuesta por separado como partida mensual</li>
@@ -1049,8 +1135,8 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
   <div class="foot-in">
     <h2>Resumen <em>económico</em></h2>
     <div class="fsum">
-      <div class="fsum-r big"><span class="l">Desarrollo, integración y sistemas</span><span class="v">USD 8.520</span></div>
-      <div class="fsum-r"><span class="l">284 horas a USD 30 por hora · 21 partidas desglosadas</span><span class="v">284 h</span></div>
+      <div class="fsum-r big"><span class="l">Desarrollo, integración y sistemas</span><span class="v">USD 9.360</span></div>
+      <div class="fsum-r"><span class="l">312 horas a USD 30 por hora · 22 partidas desglosadas</span><span class="v">312 h</span></div>
       <div class="fsum-r"><span class="l">Diseño y maquetación · Hello + Elementor, 5 webs</span><span class="v">Perfil de diseño</span></div>
       <div class="fsum-r"><span class="l">Licencias WPML y Elementor Pro</span><span class="v">A cargo del cliente</span></div>
       <div class="fsum-r"><span class="l">Mantenimiento mensual tras la garantía</span><span class="v">A presupuestar</span></div>

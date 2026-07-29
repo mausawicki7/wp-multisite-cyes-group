@@ -2,7 +2,7 @@
 
 Documento técnico de alcance, limitaciones, checklist de despliegue y presupuesto para el ecosistema de cinco webs de Grupo Cyes.
 
-**REV 03** · 284 horas · USD 8.520 (perfil de desarrollo, integración y sistemas)
+**REV 04** · 312 horas · USD 9.360 (perfil de desarrollo, integración y sistemas)
 
 ## Contenido
 
@@ -11,10 +11,10 @@ Una sola página (`index.html`), sin dependencias ni build. Solo carga tipograf�
 - Reparto de responsabilidades entre perfil de diseño y perfil de desarrollo
 - Alcance funcional completo
 - Inventario verificado de las tres webs actuales
-- Presupuesto desglosado en 21 partidas
-- Plan por fases, supuestos, exclusiones y dependencias
-- Limitaciones técnicas documentadas
-- Checklist de despliegue con 69 verificaciones y contador de avance
+- Presupuesto desglosado en 22 partidas
+- Plan por fases, supuestos, cláusula de ajuste, exclusiones y dependencias
+- Ocho limitaciones técnicas documentadas
+- Checklist de despliegue con 89 verificaciones y contador de avance
 - Matriz de riesgos, garantía y mantenimiento
 
 ## Publicar en GitHub Pages
@@ -36,7 +36,7 @@ La URL queda disponible en `https://USUARIO.github.io/REPO/` en un par de minuto
 
 ## Editar
 
-Los números viven en tres lugares de `index.html`:
+Los números viven en cuatro lugares de `index.html`:
 
 - Barra superior: `<span class="bar-tot">`
 - Bloque de cifras del encabezado: `<div class="stats">`
