@@ -17,23 +17,6 @@ Una sola página (`index.html`), sin dependencias ni build. Solo carga tipograf�
 - Checklist de despliegue con 89 verificaciones y contador de avance
 - Matriz de riesgos, garantía y mantenimiento
 
-## Publicar en GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "REV 03 · alcance y presupuesto"
-git branch -M main
-git remote add origin git@github.com:USUARIO/REPO.git
-git push -u origin main
-```
-
-Después, en el repositorio: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `root` → Save.**
-
-La URL queda disponible en `https://USUARIO.github.io/REPO/` en un par de minutos.
-
-> Si el repositorio es privado, GitHub Pages requiere plan Pro. Con repositorio público el documento queda accesible por URL. Lleva `noindex` en las metaetiquetas, así que no aparecerá en buscadores, pero cualquiera con el enlace puede verlo.
-
 ## Editar
 
 Los números viven en cuatro lugares de `index.html`:
