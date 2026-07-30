@@ -361,44 +361,89 @@ code{
 .am-note p:last-child{margin-bottom:0}
 .am-c.dark .am-note{background:rgba(255,255,255,.05);border-color:var(--rule-d);color:var(--mid-2)}
 
-/* flujo de distribución */
-.am-flow{margin:2px 0 16px}
-.af-src{
-  border:1px solid var(--yellow);padding:9px 14px;text-align:center;
-  position:relative;margin-bottom:30px;
+/* ---------- gráfico de flujo y valor ---------- */
+.fx{background:var(--ink);color:var(--white);border:1px solid var(--ink);margin:0 0 26px}
+.fx-hd{padding:22px 22px 0}
+.fx-k{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--yellow);display:block;margin-bottom:8px;
 }
-.af-src b{
-  font-family:var(--disp);font-size:13px;font-weight:700;
-  text-transform:uppercase;letter-spacing:-.01em;display:block;
+.fx-t{
+  font-family:var(--disp);font-size:clamp(20px,2.9vw,29px);font-weight:800;
+  text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;
+  color:var(--white);max-width:22ch;
 }
-.af-src span{
-  font-family:var(--mono);font-size:9px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mid-2);display:block;margin-top:3px;
+.fx-sub{font-size:13.5px;color:var(--mid-2);margin:11px 0 0;max-width:72ch;line-height:1.55}
+
+.fx-cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--rule-d)}
+.fx-cmp>div{padding:20px 22px 22px;min-width:0}
+.fx-cmp>div.now{border-right:1px solid var(--rule-d);background:rgba(255,255,255,.02)}
+@media(max-width:780px){
+  .fx-cmp{grid-template-columns:1fr}
+  .fx-cmp>div.now{border-right:0;border-bottom:1px solid var(--rule-d)}
 }
-.af-src::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:14px;background:var(--rule-d)}
-.af-row{
-  list-style:none;margin:0;padding:0;position:relative;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+.fx-lab{
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;display:block;margin-bottom:13px;
 }
-.af-row::before{content:'';position:absolute;top:-16px;left:10%;right:10%;height:1px;background:var(--rule-d)}
-.af-row>li{position:relative;border:1px solid var(--rule-d);padding:9px 8px;min-width:0}
-.af-row>li::before{content:'';position:absolute;left:50%;top:-17px;width:1px;height:17px;background:var(--rule-d)}
-.af-row>li b{
-  font-family:var(--disp);font-size:11.5px;font-weight:600;
-  display:block;line-height:1.2;color:var(--white);
+.fx-cmp>div.now .fx-lab{color:var(--mid)}
+.fx-cmp>div.new .fx-lab{color:var(--yellow)}
+.fx-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fx-big b{
+  font-family:var(--disp);font-size:clamp(36px,6.4vw,54px);font-weight:800;
+  letter-spacing:-.045em;line-height:.86;
 }
-.af-row>li em{
-  font-family:var(--mono);font-style:normal;font-size:8px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--mid-2);display:block;margin-top:5px;
+.fx-big span{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mid-2);
 }
-.af-row>li.on{border-color:var(--yellow);background:rgba(243,195,0,.09)}
-.af-row>li.on em{color:var(--yellow)}
-@media(max-width:620px){
-  .af-row{grid-template-columns:repeat(2,1fr)}
-  .af-row::before,.af-row>li::before{display:none}
-  .af-src{margin-bottom:14px}
-  .af-src::after{display:none}
+.fx-cmp>div.now .fx-big b{color:var(--mid)}
+.fx-cmp>div.new .fx-big b{color:var(--yellow)}
+.fx-cap{font-size:12.5px;color:var(--mid-2);margin:11px 0 16px;line-height:1.5}
+.fx code{background:rgba(255,255,255,.1);border-color:var(--rule-d);color:var(--white)}
+@media(min-width:781px){.fx-cap{min-height:6em}}
+
+.fx-mx{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;align-items:center}
+.fx-mx .h{
+  font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mid);text-align:center;
+  line-height:1.15;padding-bottom:3px;
 }
+.fx-mx .rh{
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--mid-2);padding-right:6px;text-align:right;
+}
+.fx-mx i{display:block;height:22px;border:1px solid var(--rule-d);font-style:normal}
+.fx-mx i.man{background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(255,255,255,.07) 3px,rgba(255,255,255,.07) 6px)}
+.fx-mx i.cp{background:rgba(255,255,255,.06);border-color:var(--mid)}
+.fx-mx i.pr{background:var(--yellow);border-color:var(--yellow)}
+.fx-mk{
+  display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--mid-2);
+}
+.fx-mk i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.fx-mk b{width:14px;height:11px;display:inline-block;flex:none;border:1px solid var(--rule-d)}
+
+.fx-gn{border-top:1px solid var(--rule-d);display:grid;grid-template-columns:repeat(4,1fr)}
+.fx-gn>div{padding:16px 18px 18px;border-right:1px solid var(--rule-d);min-width:0}
+.fx-gn>div:last-child{border-right:0}
+@media(max-width:820px){
+  .fx-gn{grid-template-columns:repeat(2,1fr)}
+  .fx-gn>div:nth-child(2n){border-right:0}
+  .fx-gn>div:nth-child(-n+2){border-bottom:1px solid var(--rule-d)}
+}
+@media(max-width:470px){
+  .fx-gn{grid-template-columns:1fr}
+  .fx-gn>div{border-right:0;border-bottom:1px solid var(--rule-d)}
+  .fx-gn>div:last-child{border-bottom:0}
+}
+.fx-gn .g{
+  font-family:var(--disp);font-size:13.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.012em;color:var(--yellow);
+  display:block;margin-bottom:7px;line-height:1.15;
+}
+.fx-gn p{font-size:12.5px;color:var(--mid-2);margin:0;line-height:1.5}
 
 .am-fn{
   font-size:12.5px;color:var(--mid);max-width:82ch;
@@ -682,6 +727,76 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
       <div class="sec-h"><span class="ref">02</span><h2>Alcance funcional</h2></div>
       <p class="lead">Ocho módulos componen el sistema. <strong>El tamaño de cada bloque refleja su peso real en el proyecto</strong>, y las horas indicadas remiten a las partidas del punto 04, de modo que lo que se ve aquí es exactamente lo que se presupuesta allí.</p>
 
+      <div class="fx">
+        <div class="fx-hd">
+          <span class="fx-k">El flujo principal</span>
+          <h3 class="fx-t">Se publica una vez.<br>Aparece donde tiene que aparecer.</h3>
+          <p class="fx-sub">Hoy cada web del grupo se gestiona por separado y ninguna tiene versión en inglés operativa. El sistema convierte una única acción editorial en la publicación completa del ecosistema, en los dos idiomas y con el SEO ya resuelto, sin que nadie tenga que entrar dominio por dominio.</p>
+        </div>
+
+        <div class="fx-cmp">
+          <div class="now">
+            <span class="fx-lab">Equivalente manual</span>
+            <div class="fx-big"><b>10</b><span>publicaciones por noticia</span></div>
+            <p class="fx-cap">Una por cada web y cada idioma, entrando a cinco backoffices distintos y repitiendo a mano imágenes, categorías, etiquetas y metadatos. Cada actualización posterior obliga a repetir el recorrido completo.</p>
+            <div class="fx-mx">
+              <span></span>
+              <span class="h">Grupo<br>Cyes</span>
+              <span class="h">Cyes<br>Infra.</span>
+              <span class="h">Vareser</span>
+              <span class="h">Aristaria</span>
+              <span class="h">Trit.<br>El Cano</span>
+              <span class="rh">ES</span>
+              <i class="man"></i><i class="man"></i><i class="man"></i><i class="man"></i><i class="man"></i>
+              <span class="rh">EN</span>
+              <i class="man"></i><i class="man"></i><i class="man"></i><i class="man"></i><i class="man"></i>
+            </div>
+            <div class="fx-mk"><i><b class="man"></b> Trabajo manual repetido</i></div>
+          </div>
+
+          <div class="new">
+            <span class="fx-lab">Con el sistema</span>
+            <div class="fx-big"><b>1</b><span>publicación por noticia</span></div>
+            <p class="fx-cap">El mismo resultado en los cinco dominios y los dos idiomas, distribuido en segundo plano con sus imágenes y taxonomías. Las actualizaciones del original se propagan solas, y la web principal para SEO se elige noticia por noticia.</p>
+            <div class="fx-mx">
+              <span></span>
+              <span class="h">Grupo<br>Cyes</span>
+              <span class="h">Cyes<br>Infra.</span>
+              <span class="h">Vareser</span>
+              <span class="h">Aristaria</span>
+              <span class="h">Trit.<br>El Cano</span>
+              <span class="rh">ES</span>
+              <i class="pr"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i>
+              <span class="rh">EN</span>
+              <i class="pr"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i>
+            </div>
+            <div class="fx-mk">
+              <i><b class="pr"></b> Principal indexable</i>
+              <i><b class="cp"></b> Copia en noindex</i>
+            </div>
+          </div>
+        </div>
+
+        <div class="fx-gn">
+          <div>
+            <span class="g">Un solo backoffice</span>
+            <p>El equipo de comunicación deja de entrar en cinco administraciones distintas. Crea, actualiza y consulta el estado de todo el ecosistema desde un único sitio.</p>
+          </div>
+          <div>
+            <span class="g">SEO sin canibalización</span>
+            <p>Una versión indexable por idioma y el resto en <code>noindex</code> automático. Las cinco webs pueden mostrar la misma noticia sin competir entre ellas en buscadores.</p>
+          </div>
+          <div>
+            <span class="g">Español e inglés</span>
+            <p>Ninguna de las webs actuales tiene versión inglesa operativa. El ecosistema nace bilingüe, con hreflang correcto entre las versiones principales.</p>
+          </div>
+          <div>
+            <span class="g">Una instalación, cinco dominios</span>
+            <p>Core, plugins, temas y usuarios se mantienen y actualizan una sola vez para toda la red, en lugar de cinco veces por separado.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="am-lg">
         <i><b style="background:var(--yellow)"></b> Núcleo del sistema</i>
         <i><b style="background:var(--ink)"></b> Base y soporte</i>
@@ -699,17 +814,6 @@ tbody tr.sub td{background:rgba(243,195,0,.1)!important;font-weight:500}
               <h3 class="am-t">Sistema centralizado de noticias</h3>
             </div>
             <div class="am-hrs"><b>68 h</b><em>partidas 09–11</em></div>
-          </div>
-
-          <div class="am-flow">
-            <div class="af-src"><b>Un único punto de gestión</b><span>Se publica una vez</span></div>
-            <ul class="af-row">
-              <li class="on"><b>Grupo Cyes</b><em>Principal · indexable</em></li>
-              <li><b>Cyes Infra&shy;estructuras</b><em>Copia · noindex</em></li>
-              <li><b>Vareser</b><em>Copia · noindex</em></li>
-              <li><b>Aristaria</b><em>Copia · noindex</em></li>
-              <li><b>Triturados El Cano</b><em>Copia · noindex</em></li>
-            </ul>
           </div>
 
           <ul class="li">
